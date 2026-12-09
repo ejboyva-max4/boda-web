@@ -98,7 +98,7 @@ def hero():
     st.markdown(f"""
     <style>
       .hero {{ background-image:url('{foto(C.FOTO_PORTADA)}'); }}
-      @media (max-width: 700px) {{ .hero {{ background-image:url('{foto(C.FOTO_PORTADA_CELULAR)}'); background-position:center 20%; }} }}
+      @media (max-width: 700px) {{ .hero {{ background-image:url('{foto(C.FOTO_PORTADA_CELULAR)}'); background-position:72% center; }} }}
     </style>
     <div class="hero"><div class="hero-content">
       <div class="pre">¡Nos casamos!</div>
@@ -176,7 +176,8 @@ def galeria():
 
 def tarjeta_lugar(l, icono):
     st.markdown(f"""
-    <div class="tarjeta"><div class="icono">{icono}</div><h3>{l['titulo']}</h3>
+    <div class="tarjeta"><img class="foto-lugar" src="{foto(l['foto'])}" alt="{l['nombre']}">
+      <div class="icono">{icono}</div><h3>{l['titulo']}</h3>
       <div class="lugar">{l['nombre']}</div>
       <div style="color:#6b645c;font-size:.9rem">{l['direccion']}</div>
       <div class="hora">🕚 {l['hora']}</div><br>
@@ -329,8 +330,11 @@ def panel_admin():
                 st.error(f"Superarías los {C.CAPACIDAD_TOTAL} invitados (quedan {C.CAPACIDAD_TOTAL - asignados} pases).")
             else:
                 cod = db.crear_invitacion(nombre, pases, tel)
-                st.success(f"Invitación creada. Enlace: {enlace_invitacion(cod)}")
+                st.session_state["aviso"] = (f"✅ Invitación creada para **{nombre.strip()}** "
+                                             f"({pases} pases). Enlace: {enlace_invitacion(cod)}")
                 st.rerun()
+        if "aviso" in st.session_state:
+            st.success(st.session_state.pop("aviso"))
 
         st.markdown("**Cargar muchas a la vez** — archivo CSV con columnas `nombre,pases,telefono`")
         archivo = st.file_uploader("Subir CSV", type="csv")

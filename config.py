@@ -10,8 +10,8 @@ from datetime import datetime
 # ---------------------------------------------------------------
 NOVIA_CORTO = "Yudith"
 NOVIO_CORTO = "Jannier"
-NOVIA_COMPLETO = "Jesús Yudith Lupu Salinas"
-NOVIO_COMPLETO = "Enrique Jannier Boy Vásquez"
+NOVIA_COMPLETO = "Jesus Yudith Lupu Salinas"
+NOVIO_COMPLETO = "Enrique Jannier Boy Vasquez"
 
 # ---------------------------------------------------------------
 # Fecha y hora (hora de Perú)
@@ -26,35 +26,36 @@ FECHA_LIMITE_CONFIRMACION = "31 de enero de 2027"
 # ---------------------------------------------------------------
 IGLESIA = {
     "titulo": "Ceremonia religiosa",
-    "nombre": "Iglesia San Miguel Arcángel",
-    "direccion": "Escribe aquí la dirección y ciudad de la iglesia",
+    "nombre": "Templo San Miguel Arcángel",
+    "direccion": "César Manrique (WX46+QRR), Trujillo",
     "hora": "11:00 a.m.",
-    # Texto que se busca en Google Maps: agrega la ciudad, ej. "Iglesia San Miguel Arcángel, Piura"
-    "maps_busqueda": "Iglesia San Miguel Arcángel Perú",
-    # Opcional: pega aquí el enlace de Google Maps de la iglesia
-    "maps_link": "",
+    "foto": "iglesia.jpg",
+    # Texto que se busca en Google Maps (para el mapa y la ruta)
+    "maps_busqueda": "Templo San Miguel Arcángel, César Manrique, Trujillo",
+    "maps_link": "https://share.google/5vCUY11ttJBytSvsL",
 }
 
 RECEPCION = {
     "titulo": "Recepción",
-    "nombre": "Local Wayas",
-    "direccion": "Escribe aquí la dirección del local Wayas",
+    "nombre": "Wayas Eventos Restaurant",
+    "direccion": "Av. Metropolitana I Mz C1 Lote 11, Trujillo",
     "hora": "Al término de la ceremonia",
-    "maps_busqueda": "Local Wayas",
-    "maps_link": "https://share.google/SggfgAtrVpIBAf1dT",
+    "foto": "wayas.jpg",
+    "maps_busqueda": "Wayas Eventos Restaurant, Av. Metropolitana, Trujillo",
+    "maps_link": "https://maps.google.com/?cid=2457636824722230989",
 }
 
 # ---------------------------------------------------------------
 # Fotos (carpeta static/) y video (Google Drive)
 # ---------------------------------------------------------------
-FOTO_PORTADA = "foto7.jpg"           # fondo de la portada en computadora
-FOTO_PORTADA_CELULAR = "foto1.jpg"   # fondo de la portada en celular (vertical)
+FOTO_PORTADA = "portada.jpg"         # fondo de la portada en computadora
+FOTO_PORTADA_CELULAR = "portada.jpg" # fondo de la portada en celular
 FOTO_FONDO_CUENTA = "foto8.jpg"      # fondo de la cuenta regresiva
 FOTO_FONDO_FECHA = "foto6.jpg"       # fondo de "Separa la fecha"
-GALERIA = ["foto1.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg"]
+GALERIA = ["foto7.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg"]
 
 # El video debe estar compartido como "Cualquier persona con el enlace -> Lector"
-VIDEO_DRIVE_ID = "1drnim0KKal49LHKRHKGjB_42Wrafzdqo"
+VIDEO_DRIVE_ID = "1xhEdnblNTN3f-3bzKwETwGozlZiW8DAa"
 
 # ---------------------------------------------------------------
 # Invitados
