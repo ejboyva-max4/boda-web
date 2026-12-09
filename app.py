@@ -29,7 +29,7 @@ def css():
 
 def foto(nombre: str) -> str:
     """Ruta pública de una foto en static/ (Streamlit la sirve en /app/static/)."""
-    return f"/app/static/{nombre}"
+    return f"app/static/{nombre}"
 
 
 def secret(clave, defecto=None):
