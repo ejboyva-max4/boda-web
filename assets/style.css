@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500&display=swap');
+
+/* Colores tomados de las fotos: marfil, dorado de los anillos,
+   azul de la corbata y flores del vestido */
+:root {
+  --marfil: #FBF8F3;
+  --dorado: #B08D57;
+  --dorado-claro: #E9DBC2;
+  --azul: #1F4FB8;
+  --texto: #2F2B28;
+  --suave: #6b645c;
+}
+
+#MainMenu, footer, header[data-testid="stHeader"] { visibility: hidden; height: 0; }
+[data-testid="stToolbar"], [data-testid="stDecoration"] { display: none; }
+
+.stApp { background: var(--marfil); }
+.block-container { padding-top: 0 !important; max-width: 1000px; }
+html, body, .stMarkdown, p, label { font-family: 'Montserrat', sans-serif; color: var(--texto); }
+
+/* ---------- PORTADA ---------- */
+.hero {
+  position: relative; min-height: 100vh;
+  margin: 0 calc(-50vw + 50%);
+  display: flex; align-items: flex-end; justify-content: center;
+  text-align: center; color: #fff;
+  background-size: cover; background-position: center 30%;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(20,14,8,.78) 100%);
+}
+.hero-content { position: relative; z-index: 1; padding: 2rem 1.2rem 4.5rem; }
+.hero .pre { letter-spacing: .35em; text-transform: uppercase; font-size: .85rem; color: #fff; }
+.hero h1 {
+  font-family: 'Great Vibes', cursive; font-weight: 400; color: #fff;
+  font-size: clamp(3.6rem, 12vw, 7.5rem); line-height: 1; margin: .5rem 0 .8rem;
+  text-shadow: 0 4px 24px rgba(0,0,0,.35);
+}
+.hero h1 span { color: var(--dorado-claro); }
+.hero .fecha {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+  letter-spacing: .18em; color: #fff;
+  border-top: 1px solid rgba(255,255,255,.6); border-bottom: 1px solid rgba(255,255,255,.6);
+  display: inline-block; padding: .35rem 1.6rem;
+}
+.scroll { margin-top: 1.8rem; font-size: .8rem; letter-spacing: .3em; color: #fff; opacity: .85; }
+
+/* ---------- Tarjeta personal ---------- */
+.personal {
+  max-width: 640px; margin: -2.8rem auto 0; position: relative; z-index: 2;
+  background: #fff; border-radius: 18px; padding: 1.6rem 1.4rem; text-align: center;
+  border: 1px solid var(--dorado-claro); box-shadow: 0 18px 40px rgba(0,0,0,.12);
+}
+.personal .para { font-size: .8rem; letter-spacing: .25em; text-transform: uppercase; color: var(--suave); }
+.personal .quien { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--azul); margin: .2rem 0; }
+.personal .pases { display: inline-block; margin-top: .4rem; padding: .35rem 1.2rem; border-radius: 30px;
+  background: var(--marfil); color: var(--dorado); font-weight: 500; }
+
+/* ---------- Secciones ---------- */
+.seccion { text-align: center; padding: 3.5rem 0 1.4rem; }
+.titulo, .stMarkdown .titulo { font-family: 'Great Vibes', cursive !important; color: var(--dorado); font-size: clamp(2.8rem, 7vw, 4rem) !important; margin: 0; line-height: 1.15 !important; }
+.subtitulo, .stMarkdown .subtitulo { font-size: 1.3rem !important; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--suave); max-width: 640px; margin: .6rem auto 0; }
+.divisor { color: var(--dorado); letter-spacing: .6em; margin: 1rem 0; }
+.nombres-completos, .stMarkdown .nombres-completos { font-size: 1.6rem !important; font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; color: var(--azul); margin: 1.2rem 0 .2rem; }
+.y { font-family: 'Great Vibes', cursive; color: var(--dorado); font-size: 2rem; }
+
+/* Banda con foto de fondo */
+.banda-foto {
+  position: relative; margin: 2.5rem calc(-50vw + 50%) 0; padding: 4.5rem 1rem;
+  background-size: cover; background-position: center 35%;
+  text-align: center; color: #fff;
+}
+.banda-foto::before { content: ""; position: absolute; inset: 0; background: rgba(25,18,10,.55); }
+.banda-foto > * { position: relative; }
+.banda-foto .titulo { color: #fff; }
+.banda-foto .subtitulo { color: #f3ece2; }
+.frase, .stMarkdown .frase { font-size: 1.5rem !important; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.5rem; max-width: 720px; margin: 0 auto; }
+.frase-autor { font-size: .85rem; letter-spacing: .25em; color: var(--dorado-claro); margin-top: .6rem; }
+
+/* ---------- Galería ---------- */
+.galeria { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.galeria img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 30%;
+  border-radius: 14px; display: block; box-shadow: 0 8px 22px rgba(0,0,0,.10); transition: transform .4s; }
+.galeria img:hover { transform: scale(1.02); }
+@media (max-width: 640px) { .galeria { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; } }
+
+/* ---------- Tarjetas lugares ---------- */
+.tarjeta { background: #fff; border: 1px solid var(--dorado-claro); border-radius: 18px; padding: 2rem 1.4rem;
+  text-align: center; box-shadow: 0 10px 30px rgba(176,141,87,.12); height: 100%; }
+.tarjeta .icono { font-size: 2.2rem; }
+.tarjeta h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--dorado); margin: .4rem 0; }
+.tarjeta .lugar { font-weight: 500; font-size: 1.05rem; color: var(--azul); }
+.tarjeta .hora { display: inline-block; margin: .8rem 0; padding: .3rem 1rem; background: var(--marfil); border-radius: 30px; color: var(--dorado); font-weight: 500; }
+.boton { display: inline-block; margin: .3rem; padding: .6rem 1.3rem; border-radius: 30px; text-decoration: none !important;
+  font-size: .85rem; border: 1px solid var(--dorado); color: var(--dorado) !important; transition: all .2s; }
+.boton:hover { background: var(--dorado); color: #fff !important; }
+.boton.lleno { background: var(--dorado); color: #fff !important; }
+.boton.azul { background: var(--azul); border-color: var(--azul); color: #fff !important; }
+.croquis-box { background: #fff; border-radius: 18px; padding: 1rem; border: 1px dashed var(--dorado); }
+
+/* ---------- Formulario ---------- */
+[data-testid="stForm"] { background: #fff; border: 1px solid var(--dorado-claro) !important; border-radius: 18px;
+  padding: 1.5rem; box-shadow: 0 10px 30px rgba(176,141,87,.12); }
+.stButton button, .stFormSubmitButton button, .stDownloadButton button {
+  background: var(--dorado) !important; color: #fff !important; border: none !important;
+  border-radius: 30px !important; padding: .55rem 1.8rem !important; }
+
+.pie { text-align: center; padding: 3rem 0 2rem; color: #8b8379; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
+.pie .nombres { font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: var(--dorado); }
