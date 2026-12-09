@@ -136,6 +136,7 @@ def banda_cuenta_regresiva():
       .b{{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);border-radius:16px;width:84px;padding:12px 0}}
       .n{{font-family:'Cormorant Garamond',serif;font-size:38px;line-height:1}}
       .l{{font:11px Montserrat,sans-serif;letter-spacing:.2em;color:#f3ece2;margin-top:6px}}
+      @media(max-width:420px){{.cd{{gap:8px}}.b{{width:68px}}.n{{font-size:30px}}.l{{font-size:10px;letter-spacing:.1em}}}}
     </style>
     <div class="w">
       <p class="f">“{C.FRASE}”</p><p class="a">{C.FRASE_AUTOR.upper()}</p>
@@ -167,11 +168,51 @@ def invitacion():
 
 def galeria():
     titulo("Nuestra historia", "Algunos momentos que nos trajeron hasta aquí")
-    imgs = "".join(f"<img src='{foto(f)}' alt='Yudith y Jannier' loading='lazy'>" for f in C.GALERIA)
-    st.markdown(f"<div class='galeria'>{imgs}</div>", unsafe_allow_html=True)
+    slides = "".join(
+        f"<div class='s' style=\"--img:url('{foto(f)}')\"><img src='{foto(f)}' alt='Yudith y Jannier' "
+        f"loading='{'eager' if i < 2 else 'lazy'}'></div>" for i, f in enumerate(C.GALERIA))
+    puntos = "".join(f"<button class='d' aria-label='Foto {i + 1}'></button>" for i in range(len(C.GALERIA)))
+    st.iframe(f"""
+    <style>
+      *{{box-sizing:border-box}} body{{margin:0;background:transparent;font-family:sans-serif}}
+      .c{{position:relative;height:calc(100vh - 34px);border-radius:18px;overflow:hidden;background:#2b231c}}
+      .t{{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}}
+      .t::-webkit-scrollbar{{display:none}}
+      .s{{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:center;display:grid;place-items:center;overflow:hidden}}
+      .s::before{{content:"";position:absolute;inset:-30px;background:var(--img) center/cover;filter:blur(24px) brightness(.55)}}
+      .s img{{position:relative;max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 10px 40px rgba(0,0,0,.4)}}
+      .n{{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+          background:rgba(255,255,255,.85);color:#B08D57;font-size:26px;line-height:46px;box-shadow:0 4px 14px rgba(0,0,0,.25)}}
+      .n:hover{{background:#fff}} .p{{left:12px}} .x{{right:12px}}
+      .ds{{display:flex;justify-content:center;gap:8px;height:34px;align-items:center}}
+      .d{{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#E9DBC2;cursor:pointer;transition:.3s}}
+      .d.on{{background:#B08D57;width:24px;border-radius:6px}}
+    </style>
+    <div class="c"><div class="t" id="t">{slides}</div>
+      <button class="n p" id="prev" aria-label="Anterior">‹</button>
+      <button class="n x" id="next" aria-label="Siguiente">›</button></div>
+    <div class="ds" id="ds">{puntos}</div>
+    <script>
+    {{
+      const t=document.getElementById('t'), ds=[...document.querySelectorAll('.d')], N=ds.length;
+      const idx=()=>Math.round(t.scrollLeft/t.clientWidth);
+      const ir=i=>t.scrollTo({{left:((i+N)%N)*t.clientWidth,behavior:'smooth'}});
+      const marcar=()=>ds.forEach((d,j)=>d.classList.toggle('on',j===idx()));
+      document.getElementById('prev').onclick=()=>{{ir(idx()-1);reinicia()}};
+      document.getElementById('next').onclick=()=>{{ir(idx()+1);reinicia()}};
+      ds.forEach((d,j)=>d.onclick=()=>{{ir(j);reinicia()}});
+      t.addEventListener('scroll',marcar,{{passive:true}}); marcar();
+      let auto; const reinicia=()=>{{clearInterval(auto);auto=setInterval(()=>ir(idx()+1),4500)}};
+      t.addEventListener('pointerdown',reinicia); reinicia();
+      document.addEventListener('keydown',e=>{{if(e.key==='ArrowLeft')ir(idx()-1);if(e.key==='ArrowRight')ir(idx()+1)}});
+    }}
+    </script>""", height=560)
+
     st.markdown("<p class='subtitulo' style='text-align:center;margin-top:2rem'>Nuestro video</p>",
                 unsafe_allow_html=True)
-    st.iframe(f"https://drive.google.com/file/d/{C.VIDEO_DRIVE_ID}/preview", height=440)
+    _, centro, _ = st.columns([1, 2, 1])
+    with centro:
+        st.iframe(f"https://drive.google.com/file/d/{C.VIDEO_DRIVE_ID}/preview", height=680)
 
 
 def tarjeta_lugar(l, icono):

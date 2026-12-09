@@ -52,7 +52,7 @@ FOTO_PORTADA = "portada.jpg"         # fondo de la portada en computadora
 FOTO_PORTADA_CELULAR = "portada.jpg" # fondo de la portada en celular
 FOTO_FONDO_CUENTA = "foto8.jpg"      # fondo de la cuenta regresiva
 FOTO_FONDO_FECHA = "foto6.jpg"       # fondo de "Separa la fecha"
-GALERIA = ["foto7.jpg", "foto2.jpg", "foto3.jpg", "foto4.jpg", "foto5.jpg", "foto6.jpg"]
+GALERIA = ["foto7.jpg", "foto2.jpg", "foto5.jpg", "foto3.jpg", "foto4.jpg", "foto6.jpg", "foto1.jpg", "foto8.jpg"]
 
 # El video debe estar compartido como "Cualquier persona con el enlace -> Lector"
 VIDEO_DRIVE_ID = "1xhEdnblNTN3f-3bzKwETwGozlZiW8DAa"
